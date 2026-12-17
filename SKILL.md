@@ -72,10 +72,13 @@ Pacing rules that make the layout feel orchestrated, not decorated:
 
 ### 3. Render
 
+`{skill_dir}` is the folder containing this SKILL.md (usually `~/.claude/skills/wechat-format`;
+other agents install it elsewhere — resolve it, don't assume).
+
 ```bash
-python3 ~/.claude/skills/wechat-format/scripts/render.py {stem}.layout.md --original {stem}.md --open
+python3 {skill_dir}/scripts/render.py {stem}.layout.md --original {stem}.md --open
 # no layout pass:
-python3 ~/.claude/skills/wechat-format/scripts/render.py {stem}.md --open
+python3 {skill_dir}/scripts/render.py {stem}.md --open
 ```
 
 Add `--theme <name>` to override. Outputs, next to the Markdown file:

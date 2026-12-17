@@ -1,221 +1,128 @@
-# wechat-format
+# wechat-format · 公众号排版 Skill
 
-Claude Code skill: Markdown → beautifully typeset WeChat Official Account (微信公众号) articles.
+**中文** | [English](README.en.md)
 
-Write in Markdown, get magazine-quality WeChat HTML. Four editorial themes, 36 components,
-one-click copy into the mp.weixin.qq.com editor.
+用 Markdown 写作，一条命令排成杂志级的公众号文章。4 套编辑风格主题、36 种排版组件，预览页点一下「复制文章」，粘贴进公众号后台就能发。
 
-| 墨石 Ink Stone | 霓虹黄昏 Neon Dusk | 寰宇紫 Cosmic Lavender | 松烟 Pine Ink |
+| 墨石 | 霓虹黄昏 | 寰宇紫 | 松烟 |
 |:---:|:---:|:---:|:---:|
-| ![Ink Stone](docs/images/theme-inkstone.png) | ![Neon Dusk](docs/images/theme-neondusk.png) | ![Cosmic Lavender](docs/images/theme-cosmiclavender.png) | ![Pine Ink](docs/images/theme-pineink.png) |
+| ![墨石](docs/images/theme-inkstone.png) | ![霓虹黄昏](docs/images/theme-neondusk.png) | ![寰宇紫](docs/images/theme-cosmiclavender.png) | ![松烟](docs/images/theme-pineink.png) |
 
-## Install
+## 安装
+
+需要 [Claude Code](https://claude.com/claude-code) 和 `python3`（只用标准库，不用装任何依赖）。三种方式任选一种：
 
 ```bash
-git clone https://github.com/arronyounging/wechat-format.git ~/.claude/skills/wechat-format
-```
-
-Or one-liner:
-```bash
+# 方式一：一键安装
 curl -fsSL https://raw.githubusercontent.com/arronyounging/wechat-format/main/install.sh | bash
+
+# 方式二：git
+git clone https://github.com/arronyounging/wechat-format.git ~/.claude/skills/wechat-format
+
+# 方式三：skills CLI（也支持 Codex、Cursor 等其他 Agent）
+npx skills add arronyounging/wechat-format
 ```
 
-Requires `python3` (standard library only — nothing to `pip install`).
+## 使用
 
-## Usage
-
-In Claude Code:
+在 Claude Code 里：
 
 ```
-/wechat-format article.md
-/wechat-format article.md --theme cosmiclavender
+/wechat-format 文章.md
+/wechat-format 文章.md --theme cosmiclavender
 ```
 
-Claude picks a theme (or uses yours), adds layout markers where they help the reader,
-renders, and opens a phone-frame preview. Click **复制文章**, paste into the WeChat editor, done.
+或者直接说「帮我把这篇排成公众号格式」。
 
-The renderer also works on its own:
+1. Claude 读完文章，推荐合适的主题，在需要的地方加上知识盒、引用框等版式
+2. 自动打开手机预览页
+3. 点「复制文章」，粘贴到 mp.weixin.qq.com 编辑器，完成
+
+不用 Claude 也能单独跑渲染脚本：
 
 ```bash
-python3 ~/.claude/skills/wechat-format/scripts/render.py article.md --theme pineink --open
+python3 ~/.claude/skills/wechat-format/scripts/render.py 文章.md --theme pineink --open
 ```
 
-## How it works (v2)
+## 为什么用它
 
-- **Claude makes the editorial calls** — theme choice, where a knowledge aside or quote box
-  helps, whether the opening deserves a manifesto. These become `:::fence` markers in a
-  layout copy of your Markdown. **Your words are never rewritten**: the renderer compares
-  the layout copy against your original and refuses to render if any text changed.
-- **`scripts/render.py` does the typesetting** — deterministic and fast (a 16,000-character
-  article renders in ~0.15s), so long articles come out complete and identical every time.
-- **Pre-publish checks** — title length, digest, local images that would break on paste,
-  hotlink-prone image hosts, oversized output.
+- **不改你一个字**：Claude 只加排版标记，渲染前会和原文逐字比对，正文有任何改动就拒绝渲染
+- **长文也稳**：1.6 万字的文章 0.15 秒排完，每次结果一样
+- **专为公众号适配**：全部内联样式；不用公众号会改坏的列表、表格、引用标签；深色模式下不刺眼；英文单词不会被拆成两半；代码缩进粘贴后不乱
+- **外链自动转脚注**：公众号不允许外部链接，正文里的链接自动变成文末「参考链接」，公众号文章链接保留可点
+- **发布前检查**：标题超长、缺摘要、本地图片（粘贴后会裂图）、可能防盗链的外部图片，排完就提示
 
-## Themes
+## 主题
 
-### Ink Stone (Default)
+| 主题 | 适合 | 气质 |
+|------|------|------|
+| **墨石**（默认） | 翻译、随笔、设计与手艺类文章 | 暖色、克制，像手工印刷 |
+| **霓虹黄昏** | 产品发布、开发者工具、技术公告 | 冷色、利落，Stripe / Linear 风 |
+| **寰宇紫** | 深度分析、公司拆解、AI 研究评论 | 大号章节序号、段首句高亮、紫色重点，「认真读」的感觉 |
+| **松烟** | 文学性科技随笔、8000 字以上的长文 | 松烟绿章节标题、0.1em 字距，慢读的节奏 |
 
-Warm editorial palette. Burnt sienna accents, serif headings, 1.9 line-height.
-Chapter cards use a Sunset Sweep gradient: Indigo -> Violet -> Rose -> Orange -> Amber.
+想要自己的配色：从 `references/themes.md` 复制一份主题 JSON，改颜色，存成 `.json` 文件，用 `--theme 路径/主题.json` 调用。加上 `"base": "cosmiclavender"` 或 `"base": "pineink"`，可以沿用那套主题的特色组件。
 
-### Neon Dusk
+## 写法
 
-Cool tech-editorial palette. Deep indigo primary, coral accents.
-Chapter cards follow a sunset gradient from twilight to amber glow.
+正常写 Markdown 就行：标题、加粗、列表、表格、代码块、图片、链接都支持。想要特殊版式，用 `:::` 包起来：
 
-### Cosmic Lavender (寰宇紫)
+```markdown
+:::aside
+你知道吗——为什么长文需要「休息站」？
+每 800–1500 字放一个知识盒，读者的注意力就能被重新拉回来。
+:::
 
-Deep-thought editorial palette inspired by AI lab / VC research publications
-(海外独角兽, Stratechery, Anthropic blog). Signature lavender `#7973F7` accent
-on a neutral warm cream base. Built around **PingFang Light** typography at
-**line-height 2.0** — the airy, reads-like-a-book feel that signals "this is
-a serious cognitive piece." Includes 8 signature components: numbered section
-mark (giant 55px purple serial), vertical rail lead, thesis-sentence highlight,
-asymmetric quote box, cream hairline divider, purple pill+rule, lavender disc
-bullet, and Optima byline. Best for: company teardowns, science explainers,
-brand longform, AI research commentary.
+:::chapter
+Chapter 1
+创业生命周期
+The startup lifecycle
+:::
+```
 
-### Pine Ink (松烟)
+常用的几种：
 
-Literary deep-read editorial palette inspired by the "Crossing 十字路口" school of
-considered tech commentary. Single sage-green `#407600` accent (the color of
-pine-soot ink stick) on warm gray. Built around **0.1em letter-spacing on every
-element** — the slow, deliberate breathing room that signals "this is meant to be
-lingered over." Pairs Optima Latin with PingFang Light Chinese in a single shared
-stack — no separate heading font. Includes 5 signature components: pine chapter
-heading (8px sage underline with 80px breathing room), pine manifesto opener
-(gray bg + green left rail thesis), knowledge aside ("你知道吗" mint-mist box),
-pine author byline, pine footnote. Best for: literary tech essays, philosophical
-product analysis, multi-chapter deep-reads (8k+ chars), founder-letter longform,
-considered translations. Sister theme to Cosmic Lavender — same "serious cognitive
-piece" register, opposite aesthetic.
+| 写法 | 效果 |
+|------|------|
+| `:::aside` | 「你知道吗」知识盒，第一行是标题 |
+| `:::highlight` | 居中高亮的核心观点 |
+| `:::callout` / `:::warning` / `:::success` | 提示框 |
+| `:::steps` | 箭头步骤列表 |
+| `:::chapter` | 彩色章节卡片，自动生成目录 |
+| `:::manifesto` | 开篇立论块（松烟） |
+| `:::reading 延伸阅读` | 公众号文章卡片（寰宇紫） |
+| `**整段加粗**` | 寰宇紫下自动变成核心论断框 |
+| `==一句话==` | 荧光笔高亮 |
 
-### Custom
+全部 36 种组件见 [`references/components.md`](references/components.md)，完整写法见 [`SKILL.md`](SKILL.md)。
 
-Copy any theme JSON from `references/themes.md`, modify colors, save as `.json`, use with `--theme /path/to/theme.json`. Add `"base": "cosmiclavender"` or `"base": "pineink"` to keep that theme's signature components.
-
-## Components (36)
-
-### Universal (1–20)
-
-| Component | Markdown Trigger |
-|-----------|-----------------|
-| Source Block | `:::source` |
-| Chapter Card | `:::chapter` |
-| Table of Contents | `:::toc` |
-| Section Heading | `## heading` |
-| Subsection Heading | `### heading` |
-| Body Paragraph | plain text |
-| Bold | `**bold**` |
-| Accent (primary color) | `***accent***` |
-| Inline Code | `` `code` `` |
-| Code Block | ` ```lang ``` ` |
-| Callout / Tip | `> quote` or `:::callout` |
-| Warning | `:::warning` |
-| Highlight Box | `:::highlight` |
-| Arrow List | `:::steps` |
-| Numbered List | `1. item` |
-| Bullet List | `- item` |
-| CSS Table | `\| a \| b \|` |
-| Divider | `---` |
-| Image | `![alt](src)` |
-| Author Card | `:::author` |
-
-### Pine Ink signatures (29–33)
-
-These activate automatically when `theme: pineink`, or via explicit fences:
-
-| Component | Markdown Trigger |
-|-----------|-----------------|
-| Pine Chapter Heading (sage + 8px underline + 80px breathing) | `## heading` → centered green title |
-| Pine Manifesto Opener (gray bg + green left rail thesis) | First `> blockquote` before `## H2`, or `:::manifesto` |
-| Knowledge Aside / "你知道吗" Box | `:::aside` (first line = green bold title) |
-| Pine Author Byline (right-aligned, single Optima stack) | `:::byline` |
-| Pine Footnote (three-tier gray editorial) | auto |
-
-### Cosmic Lavender signatures (21–28, 34–36)
-
-These activate automatically when `theme: cosmiclavender`, or via explicit fences:
-
-| Component | Markdown Trigger |
-|-----------|-----------------|
-| Numbered Section Mark (55px purple serial) | `## heading` → auto `01.` `02.` ... |
-| Vertical Rail Lead | `:::lead` |
-| Thesis-Sentence Highlight | first sentence after `## H2`, or `:::thesis` |
-| Asymmetric Quote Box (purple left rail + slate 3 sides) | `> quote` or `:::quote` |
-| Cream Hairline Divider | `---` (overrides default) |
-| Purple Pill + Rule (incl. **H3 inline pill** variant) | `:::label TEXT` / `### H3` w/ pill |
-| Lavender Disc Bullet | `- item` (overrides default) |
-| Optima Author Byline | `:::byline` |
-| **Knowledge Aside** ("你知道吗" 紫框淡紫底, multi-paragraph) | `:::aside` |
-| **Core Thesis Box** (rounded lavender container, black bold body) | `**整段全粗**` (whole-paragraph bold) |
-| **Reading Card** (WeChat-style image + title + chevron stack) | `:::reading TITLE` |
-
-**Inline bold color rule** — `**xxx**` in body text renders in theme purple `#7973F7`; inside any lavender container (#34 aside body, #35 thesis box, #24 quote box), bold stays black `#000` to preserve hierarchy.
-
-External links are auto-converted to footnotes (WeChat blocks non-WeChat URLs).
-
-## Smart Features
-
-- **CJK-Latin spacing** - auto inserts spaces between Chinese and English
-- **Smart punctuation (opt-in)** - `punctuation: cjk` converts quotes to 「」 and parens to full-width; off by default, your text stays as written
-- **Pre-publish checks** - warns on long titles, digest length, local or hotlink-blocked images, and oversized output
-- **Auto footnotes** - external links become numbered references
-- **Chapter color rotation** - cycles through the theme's sunset palette
-- **Reading time** - estimated from character count
-
-## Frontmatter (Optional)
+文章开头可以加 frontmatter（都是可选的）：
 
 ```yaml
 ---
-title: Article Title
-author: Your Name
-account: Your WeChat Account
-theme: inkstone
-source: FROM SOURCE
-source_note: Translated from...
-source_url: https://...
-punctuation: keep        # keep (default) | cjk
-digest: One-line summary # ≤128 chars
+title: 文章标题            # 建议不超过 32 字
+author: 你的名字           # author + account 会在文末生成作者卡片
+account: 公众号名称
+theme: inkstone           # inkstone / neondusk / cosmiclavender / pineink
+digest: 一句话摘要         # 不超过 128 字
+punctuation: keep         # 默认不动标点；写 cjk 会把 "" 换成「」
 ---
 ```
 
-## Article Modes
+## 常见问题
 
-The skill auto-detects your article structure:
+**图片怎么办？** 网络图片粘贴后公众号通常会自动转存；本地图片（如 `./img.png`）粘贴后会裂图，需要在公众号编辑器里重新上传，排版完成时会列出来。
 
-| Mode | Condition | Result |
-|------|-----------|--------|
-| A: Long-form | Has `:::chapter` | Chapter cards + auto TOC + dividers |
-| B: Standard | Has `##` headings | Headings as visual anchors |
-| C: Short | No headings | Clean paragraph flow |
+**粘贴后样式丢了？** 请用预览页的「复制文章」按钮复制，不要直接复制 HTML 源码。
 
-## WeChat Constraints Handled
+**能直接发到草稿箱吗？** 还不能，在计划中。
 
-All output is WeChat-safe:
-- Inline CSS only (no `<style>` tags)
-- `<section>` structure (no `<div>`)
-- No `<ul>/<ol>`, `<table>`, `<blockquote>` (WeChat breaks them)
-- No JS, no CSS variables, no animations
-- Dark mode safe (rgba backgrounds, no hardcoded white)
-- External links auto-converted to footnotes
+## 参与
 
-## File Structure
+发现排版问题或想要新主题，欢迎提 [Issue](https://github.com/arronyounging/wechat-format/issues)。改组件时请同时更新 `references/components.md` 和 `scripts/render.py`，并运行测试：
 
-```
-wechat-format/
-  SKILL.md                    # Workflow for Claude
-  scripts/
-    render.py                 # Deterministic renderer (stdlib Python)
-    copy-to-clipboard.html    # Preview page template
-  references/
-    themes.md                 # Theme tokens (read by render.py) + design rationale
-    components.md             # Visual spec for all 36 components
-    wechat-constraints.md     # WeChat rendering rules
-  tests/test_render.py        # python3 -m unittest discover -s tests
-  examples/                   # Demo articles
-  docs/images/                # Theme screenshots
-  install.sh                  # One-liner installer
+```bash
+python3 -m unittest discover -s tests
 ```
 
 ## License
