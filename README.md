@@ -7,12 +7,12 @@ Write in Markdown, get magazine-quality WeChat HTML. No dependencies, no scripts
 ## Install
 
 ```bash
-git clone https://github.com/ArroyYoung/wechat-format.git ~/.claude/skills/wechat-format
+git clone https://github.com/arronyounging/wechat-format.git ~/.claude/skills/wechat-format
 ```
 
 Or one-liner:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ArroyYoung/wechat-format/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/arronyounging/wechat-format/main/install.sh | bash
 ```
 
 ## Usage
@@ -184,7 +184,7 @@ wechat-format/
   SKILL.md                    # Core skill instructions
   references/
     themes.md                 # Theme definitions
-    components.md             # 20 component HTML templates
+    components.md             # 36 component HTML templates
     wechat-constraints.md     # WeChat rendering rules
   scripts/
     copy-to-clipboard.html    # Preview page template

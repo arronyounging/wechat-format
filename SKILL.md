@@ -1,16 +1,16 @@
 ---
 name: wechat-format
-version: "1.2.0"
+version: "1.2.1"
 description: >
   将 Markdown 文章转为微信公众号精美排版 HTML。支持 4 套主题（墨石/霓虹黄昏/
-  寰宇紫/松烟）、章节卡片、知识盒、立论开篇、高亮框、箭头列表、CSS 表格等 33 种组件。
+  寰宇紫/松烟）、章节卡片、知识盒、立论开篇、高亮框、箭头列表、CSS 表格等 36 种组件。
   Convert Markdown articles to beautifully formatted WeChat-compatible HTML.
   use when user says "排版公众号文章", "wechat format", "微信排版",
   "公众号排版", "format for wechat", "转微信格式"
 user-invokable: true
 argument-hint: "[markdown-file] [--theme inkstone|neondusk|cosmiclavender|pineink|custom]"
 metadata:
-  author: ArroyYoung
+  author: arronyounging
   tags:
     - wechat
     - formatting
@@ -29,7 +29,6 @@ Before rendering, read these files for detailed specs:
 
 - `references/themes.md` — Four preset themes (Ink Stone, Neon Dusk, Cosmic Lavender, Pine Ink) with full design token JSON. Pick based on article intent: Ink Stone for translations/essays, Neon Dusk for tech product launches, Cosmic Lavender for AI-lab style deep-thought analysis with dramatic serial numbers, Pine Ink for literary tech essays / 8k+ char philosophical longform / "Crossing 十字路口" school of deep commentary.
 - `references/components.md` — HTML templates for all components (#1–#20 universal + #21–#28 Cosmic Lavender signature + #29–#33 Pine Ink signature + #34–#36 Cosmic Lavender 2026-05 additions: Knowledge Aside / Core Thesis Box / Reading Card)
-- `scripts/cosmic_lavender_reference.py` — working reference implementation of the Cosmic Lavender renderer (parses markdown, applies all 2026-05 rules, writes HTML + preview). Consult when ambiguous about parse order, fence handling, or exact inline style strings. Not authoritative on visual spec — `themes.md` + `components.md` are. But canonical for parsing/output behavior.
 - `references/wechat-constraints.md` — WeChat rendering constraints and safe CSS properties
 
 ## Design Principles
@@ -54,7 +53,7 @@ Before rendering, read these files for detailed specs:
 title: 文章标题               # Required — article title
 author: Arron                 # Optional — for Author Card
 account: 公众号名称            # Optional — for Author Card
-theme: inkstone               # inkstone (default) | neondusk | /path/to/custom.json
+theme: inkstone               # inkstone (default) | neondusk | cosmiclavender | pineink | /path/to/custom.json
 source: FROM ANTHROPIC        # Optional — triggers Source Block
 source_note: 本文翻译自...    # Optional — source description
 source_url: https://...       # Optional — original link

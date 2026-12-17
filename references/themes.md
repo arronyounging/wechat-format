@@ -176,7 +176,7 @@ academic preprints rebodied for mobile.
     "divider": "#D4D4D4",
     "softDivider": "#EFECE7",
     "cardBorder": "#E8ECF0",
-    "pageBg": "#FFFFFF",
+    "pageBg": "transparent",
     "surfaceHighlight": "rgba(163,140,239,0.20)",
     "calloutWarning": "#A86820",
     "calloutWarningBg": "rgba(168,104,32,0.08)",
@@ -280,7 +280,7 @@ Pine Ink is sage/literary-magazine/thick-underlined-chapter-marks.
     "divider": "#E5E5E5",
     "softDivider": "#F0F0F0",
     "cardBorder": "#E5E5E5",
-    "pageBg": "#FFFFFF",
+    "pageBg": "transparent",
     "surfaceHighlight": "#F5F5F5",
     "asideBg": "#F9FDF5",
     "asideBorder": "#407600",
@@ -356,7 +356,7 @@ To create a custom theme, copy any theme JSON above and modify the color values.
 Save as a `.json` file and reference via `--theme /path/to/theme.json`.
 
 ### Design Guidelines for Custom Themes
-1. Keep chapter card colors at medium saturation (S: 35-55% in HSL) — too saturated feels cheap
+1. Chapter cards carry white text: the card color needs ≥3:1 contrast vs white (large-text WCAG AA), ≥4.5:1 if the card holds body-size text. Saturation is secondary — built-in palettes range S 45-95%
 2. Alternate warm/cool in the chapter palette for visual rhythm
 3. Use ONE code color across inline and block
 4. All text colors must pass WCAG AA (4.5:1 contrast vs white)

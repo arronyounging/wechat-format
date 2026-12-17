@@ -108,4 +108,4 @@ theme: pineink
 
 简单口径：**写"为什么"用松烟，写"是什么"用寰宇紫**
 
-参考阅读：[十字路口Crossing 公众号原文](https://mp.weixin.qq.com/s/R04uChJ_mUOZz_XIUCoT6g)，[海外独角兽公众号](https://mp.weixin.qq.com/cypher-the-lab)，[wechat-format 仓库](https://github.com/ArroyYoung/wechat-format)。
+参考阅读：[十字路口Crossing 公众号原文](https://mp.weixin.qq.com/s/R04uChJ_mUOZz_XIUCoT6g)，[海外独角兽公众号](https://mp.weixin.qq.com/cypher-the-lab)，[wechat-format 仓库](https://github.com/arronyounging/wechat-format)。

@@ -1,4 +1,4 @@
-# WeChat Article Components — 20 HTML Templates
+# WeChat Article Components — 36 HTML Templates
 
 > All color/font/spacing values below use the **Ink Stone** theme as examples.
 > Replace with the corresponding design tokens when rendering with a different theme.
@@ -406,7 +406,7 @@ A clean 4-sided box where the LEFT border is a thick 6px purple rail and the oth
 sides are 1px pale slate. The hallmark of editorial publications.
 
 ```html
-<section style="border:1px solid #E8ECF0;border-left:6px solid #7973F7;border-radius:8px;padding:14px 16px;margin:20px auto;background:#FFFFFF;max-width:640px;box-sizing:border-box;">
+<section style="border:1px solid #E8ECF0;border-left:6px solid #7973F7;border-radius:8px;padding:14px 16px;margin:20px auto;background:transparent;max-width:640px;box-sizing:border-box;">
   <p style="white-space:normal;margin:0;padding:0;font-size:15px;font-family:PingFangSC-light,'PingFang SC',-apple-system,sans-serif;line-height:2;color:#2D2C2F;box-sizing:border-box;">
     <span leaf="">引用内容。Anthropic 的判断是：AI 越是发展，越需要有人专注地把对齐这件事做到极致。</span>
   </p>
@@ -691,7 +691,7 @@ https://mp.weixin.qq.com/s/yyy
 
 ```html
 <a href="https://mp.weixin.qq.com/s/xxx" style="text-decoration:none;color:inherit;display:block;">
-  <section style="border:1px solid #E8ECF0;border-radius:10px;overflow:hidden;margin:0 auto 16px;background:#FFFFFF;max-width:640px;box-sizing:border-box;font-size:0;line-height:0;">
+  <section style="border:1px solid #E8ECF0;border-radius:10px;overflow:hidden;margin:0 auto 16px;background:transparent;max-width:640px;box-sizing:border-box;font-size:0;line-height:0;">
     <section style="margin:0;padding:0;font-size:0;line-height:0;">
       <img src="https://cdn.example.com/cover.jpg" alt="" style="display:block;width:100%;margin:0;padding:0;border:0;vertical-align:bottom;" />
     </section>

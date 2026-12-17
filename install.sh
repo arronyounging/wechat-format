@@ -1,6 +1,6 @@
 #!/bin/bash
 # wechat-format skill installer for Claude Code
-# Usage: curl -fsSL https://raw.githubusercontent.com/ArroyYoung/wechat-format/main/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/arronyounging/wechat-format/main/install.sh | bash
 
 set -e
 
@@ -13,7 +13,7 @@ fi
 
 echo "Installing wechat-format skill..."
 mkdir -p "$HOME/.claude/skills"
-git clone --depth 1 https://github.com/ArroyYoung/wechat-format.git "$SKILL_DIR"
+git clone --depth 1 https://github.com/arronyounging/wechat-format.git "$SKILL_DIR"
 rm -rf "$SKILL_DIR/.git"
 
 echo ""

@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.2.1 — 2026-12-17 · Install fix & housekeeping
+
+### Fixed
+
+- **Install was broken.** README and `install.sh` pointed to
+  `github.com/ArroyYoung/wechat-format` (404). Both now use the real repo
+  `github.com/arronyounging/wechat-format`.
+- Removed `scripts/cosmic_lavender_reference.py`. It was a one-off script
+  hard-wired to a single article (local paths, section titles, byline) and
+  could not run anywhere else. A generic renderer for all themes is planned.
+- Article backgrounds no longer hardcode `#FFFFFF` (Cosmic Lavender / Pine Ink
+  `pageBg`, quote box, reading card) — now `transparent`, matching the
+  dark-mode rule in SKILL.md.
+- Docs now agree on the counts: 4 themes, 36 components. Frontmatter example
+  lists all four theme names.
+- Custom-theme guideline rewritten around white-text contrast (the old
+  "S 35-55%" rule contradicted every built-in palette).
+
+### Missing from the v1.2.0 notes
+
+- **Pine Ink (松烟) theme** shipped in v1.2.0 together with its five signature
+  components (#29–#33: chapter heading, manifesto opener, knowledge aside,
+  author byline, footnote) and the `examples/demo-pineink.md` demo.
+
+---
+
 ## v1.2.0 — 2026-05-25 · Cosmic Lavender long-form polish
 
 This release focuses on making Cosmic Lavender comfortable for 10k+ character
