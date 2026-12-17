@@ -4,3 +4,4 @@
 *.bak
 /tmp/
 .local/
+__pycache__/

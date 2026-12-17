@@ -1,5 +1,47 @@
 # Changelog
 
+## v2.0.0 — 2026-12-17 · Deterministic renderer
+
+The big change: Claude no longer hand-writes the article HTML. A standard-library
+Python renderer does the typesetting; Claude makes the editorial calls.
+
+### Added
+
+- **`scripts/render.py`** — renders all four themes from `references/themes.md`
+  tokens. Same input → same HTML; a 16,000-character article renders in ~0.15s
+  (hand-written HTML for that article was ~150 KB of model output).
+- **Text guard (`--original`)** — Claude's layout pass works on a `.layout.md`
+  copy that may only add `:::fence` lines, `==marks==` and frontmatter. The
+  renderer compares it with the author's original and refuses to render if a
+  single character of body text changed.
+- **JSON summary** with stats and pre-publish checks.
+- Byline detection (`作者：…` right after the H1), task lists, nested lists,
+  table column alignment, `~~strike~~`, raw HTML passthrough.
+- Custom themes can inherit signature components via `"base": "cosmiclavender"`
+  or `"base": "pineink"`.
+- **`tests/test_render.py`** — 15 regression tests (WeChat-safe output in every
+  theme, text guard, code blocks, footnotes, theme signatures, checks).
+- README theme screenshots and `examples/showcase.md`.
+
+### Fixed
+
+- **Cosmic Lavender section serial "01." overlapped the title** — the serial sat
+  on a zero line-height line, so the 55px digits spilled into the heading. Now
+  a fixed 1.1 line-height with 12px spacing.
+- Cosmic Lavender drops a redundant "一、" / "1." / "第二章：" prefix after the
+  big serial (but never empties a title like "第一节").
+- Ink Stone chapter mode: `:::chapter` reads label / title / subtitle; no
+  doubled divider when the Markdown already has `---` before a chapter.
+- Reading-time caption sits after the title/byline/manifesto, not above them.
+
+### Changed
+
+- `SKILL.md` rewritten around the new workflow (decide → layout pass → render →
+  report). Manual rendering remains as a fallback when Python is unavailable.
+- Cosmic Lavender H1 is 28px (matches the published reference article).
+
+---
+
 ## v1.3.0 — 2026-12-17 · Rendering fixes & pre-publish checks
 
 ### Fixed

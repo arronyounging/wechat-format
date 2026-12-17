@@ -1,8 +1,13 @@
 # wechat-format
 
-Claude Code skill for formatting Markdown into beautifully styled WeChat Official Account articles.
+Claude Code skill: Markdown → beautifully typeset WeChat Official Account (微信公众号) articles.
 
-Write in Markdown, get magazine-quality WeChat HTML. No dependencies, no scripts, no build step.
+Write in Markdown, get magazine-quality WeChat HTML. Four editorial themes, 36 components,
+one-click copy into the mp.weixin.qq.com editor.
+
+| 墨石 Ink Stone | 霓虹黄昏 Neon Dusk | 寰宇紫 Cosmic Lavender | 松烟 Pine Ink |
+|:---:|:---:|:---:|:---:|
+| ![Ink Stone](docs/images/theme-inkstone.png) | ![Neon Dusk](docs/images/theme-neondusk.png) | ![Cosmic Lavender](docs/images/theme-cosmiclavender.png) | ![Pine Ink](docs/images/theme-pineink.png) |
 
 ## Install
 
@@ -15,21 +20,36 @@ Or one-liner:
 curl -fsSL https://raw.githubusercontent.com/arronyounging/wechat-format/main/install.sh | bash
 ```
 
+Requires `python3` (standard library only — nothing to `pip install`).
+
 ## Usage
 
 In Claude Code:
 
 ```
 /wechat-format article.md
-/wechat-format article.md --theme neondusk
 /wechat-format article.md --theme cosmiclavender
-/wechat-format article.md --theme pineink
 ```
 
-This will:
-1. Convert your Markdown to WeChat-compatible HTML (all inline CSS, no JS)
-2. Open a 375px phone-frame preview in your browser
-3. Click "Copy" button, paste into mp.weixin.qq.com editor, done
+Claude picks a theme (or uses yours), adds layout markers where they help the reader,
+renders, and opens a phone-frame preview. Click **复制文章**, paste into the WeChat editor, done.
+
+The renderer also works on its own:
+
+```bash
+python3 ~/.claude/skills/wechat-format/scripts/render.py article.md --theme pineink --open
+```
+
+## How it works (v2)
+
+- **Claude makes the editorial calls** — theme choice, where a knowledge aside or quote box
+  helps, whether the opening deserves a manifesto. These become `:::fence` markers in a
+  layout copy of your Markdown. **Your words are never rewritten**: the renderer compares
+  the layout copy against your original and refuses to render if any text changed.
+- **`scripts/render.py` does the typesetting** — deterministic and fast (a 16,000-character
+  article renders in ~0.15s), so long articles come out complete and identical every time.
+- **Pre-publish checks** — title length, digest, local images that would break on paste,
+  hotlink-prone image hosts, oversized output.
 
 ## Themes
 
@@ -72,7 +92,7 @@ piece" register, opposite aesthetic.
 
 ### Custom
 
-Copy any theme JSON from `references/themes.md`, modify colors, save as `.json`, use with `--theme /path/to/theme.json`.
+Copy any theme JSON from `references/themes.md`, modify colors, save as `.json`, use with `--theme /path/to/theme.json`. Add `"base": "cosmiclavender"` or `"base": "pineink"` to keep that theme's signature components.
 
 ## Components (36)
 
@@ -184,17 +204,18 @@ All output is WeChat-safe:
 
 ```
 wechat-format/
-  SKILL.md                    # Core skill instructions
-  references/
-    themes.md                 # Theme definitions
-    components.md             # 36 component HTML templates
-    wechat-constraints.md     # WeChat rendering rules
+  SKILL.md                    # Workflow for Claude
   scripts/
+    render.py                 # Deterministic renderer (stdlib Python)
     copy-to-clipboard.html    # Preview page template
-  examples/
-    demo-chapters.md          # Example article with chapters
+  references/
+    themes.md                 # Theme tokens (read by render.py) + design rationale
+    components.md             # Visual spec for all 36 components
+    wechat-constraints.md     # WeChat rendering rules
+  tests/test_render.py        # python3 -m unittest discover -s tests
+  examples/                   # Demo articles
+  docs/images/                # Theme screenshots
   install.sh                  # One-liner installer
-  LICENSE                     # MIT
 ```
 
 ## License

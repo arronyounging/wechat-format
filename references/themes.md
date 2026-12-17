@@ -194,7 +194,7 @@ academic preprints rebodied for mobile.
     "bodyLineHeight": "2",
     "bodyWeight": "300",
     "boldWeight": "600",
-    "h1Size": "32px",
+    "h1Size": "28px",
     "h2Size": "32px",
     "h3Size": "17px",
     "captionSize": "13px",

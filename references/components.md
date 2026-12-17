@@ -342,13 +342,10 @@ The hero component of Cosmic Lavender: a giant 55px purple "01." sits two lines 
 a 32px Light bold title. Replaces the standard H2 entirely for the lavender theme.
 
 ```html
-<section style="text-align:unset;line-height:0;padding-right:16px;padding-left:16px;box-sizing:border-box;max-width:100%;margin-top:48px;">
-  <p style="white-space:normal;box-sizing:border-box;margin:0;padding:0;">
-    <span style="font-size:55px;color:#7973F7;font-family:Optima-Regular,'Optima','PingFangTC-light',Georgia,serif;box-sizing:border-box;">
-      <strong style="box-sizing:border-box;">01.</strong>
-    </span>
+<section style="text-align:left;box-sizing:border-box;margin:48px 0 12px;">
+  <p style="white-space:normal;margin:0;padding:0;line-height:1.1;">
+    <span style="font-size:55px;color:#7973F7;font-family:Optima-Regular,'Optima','PingFangTC-light',Georgia,serif;line-height:1.1;"><strong>01.</strong></span>
   </p>
-  <p style="white-space:normal;margin:0;padding:0;"><br></p>
 </section>
 <section style="text-align:left;font-size:32px;font-family:PingFangSC-light,'PingFang SC','Noto Sans SC',-apple-system,sans-serif;padding:0 16px;box-sizing:border-box;margin-bottom:24px;">
   <p style="margin:0;padding:0;box-sizing:border-box;">
