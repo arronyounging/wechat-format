@@ -138,7 +138,8 @@ External links are auto-converted to footnotes (WeChat blocks non-WeChat URLs).
 ## Smart Features
 
 - **CJK-Latin spacing** - auto inserts spaces between Chinese and English
-- **Smart punctuation** - normalizes quotes and brackets for Chinese context
+- **Smart punctuation (opt-in)** - `punctuation: cjk` converts quotes to 「」 and parens to full-width; off by default, your text stays as written
+- **Pre-publish checks** - warns on long titles, digest length, local or hotlink-blocked images, and oversized output
 - **Auto footnotes** - external links become numbered references
 - **Chapter color rotation** - cycles through the theme's sunset palette
 - **Reading time** - estimated from character count
@@ -154,6 +155,8 @@ theme: inkstone
 source: FROM SOURCE
 source_note: Translated from...
 source_url: https://...
+punctuation: keep        # keep (default) | cjk
+digest: One-line summary # ≤128 chars
 ---
 ```
 

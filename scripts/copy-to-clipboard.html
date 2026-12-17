@@ -24,8 +24,7 @@
     }
     .copy-btn:hover { background:#b83a2e; }
     .copy-btn.success { background:#67c23a; }
-    .copy-btn.custyle { background:#7E45F2; }
-    .copy-btn.custyle:hover { background:#6B3AD9; }
+    .copy-btn.failed { background:#909399; }
     .phone-frame {
       width:375px; margin:20px auto; background:#fff;
       border-radius:20px; box-shadow:0 4px 32px rgba(0,0,0,0.08);
@@ -68,40 +67,46 @@
     document.getElementById('stats').textContent = chars + ' 字 · 约 ' + readMin + ' 分钟';
 
     // Copy
+    function flash(btn, label, cls) {
+      btn.textContent = label;
+      btn.classList.add(cls);
+      setTimeout(() => {
+        btn.textContent = '复制文章';
+        btn.classList.remove(cls);
+      }, 2500);
+    }
+
+    function copyBySelection() {
+      const range = document.createRange();
+      range.selectNodeContents(contentEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      sel.removeAllRanges();
+      return ok;
+    }
+
     async function copyContent() {
       const btn = document.getElementById('copyBtn');
-      try {
-        const html = contentEl.innerHTML;
-        const plainText = contentEl.textContent;
-        const htmlBlob = new Blob([html], { type: 'text/html' });
-        const textBlob = new Blob([plainText], { type: 'text/plain' });
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            'text/html': htmlBlob,
-            'text/plain': textBlob
-          })
-        ]);
-        btn.textContent = '已复制 ✓';
-        btn.classList.add('success');
-        setTimeout(() => {
-          btn.textContent = '复制文章';
-          btn.classList.remove('success');
-        }, 2000);
-      } catch(e) {
-        // Fallback: Selection API
-        const range = document.createRange();
-        range.selectNodeContents(contentEl);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        document.execCommand('copy');
-        sel.removeAllRanges();
-        btn.textContent = '已复制 ✓';
-        btn.classList.add('success');
-        setTimeout(() => {
-          btn.textContent = '复制文章';
-          btn.classList.remove('success');
-        }, 2000);
+      let ok = false;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'text/html': new Blob([contentEl.innerHTML], { type: 'text/html' }),
+              'text/plain': new Blob([contentEl.textContent], { type: 'text/plain' })
+            })
+          ]);
+          ok = true;
+        } catch (e) { ok = false; }
+      }
+      if (!ok) ok = copyBySelection();
+      if (ok) {
+        flash(btn, '已复制 ✓', 'success');
+      } else {
+        flash(btn, '复制失败，请手动全选复制', 'failed');
       }
     }
   </script>

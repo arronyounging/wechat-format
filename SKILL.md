@@ -1,6 +1,6 @@
 ---
 name: wechat-format
-version: "1.2.1"
+version: "1.3.0"
 description: >
   将 Markdown 文章转为微信公众号精美排版 HTML。支持 4 套主题（墨石/霓虹黄昏/
   寰宇紫/松烟）、章节卡片、知识盒、立论开篇、高亮框、箭头列表、CSS 表格等 36 种组件。
@@ -57,6 +57,8 @@ theme: inkstone               # inkstone (default) | neondusk | cosmiclavender |
 source: FROM ANTHROPIC        # Optional — triggers Source Block
 source_note: 本文翻译自...    # Optional — source description
 source_url: https://...       # Optional — original link
+punctuation: keep             # Optional — keep (default, untouched) | cjk (「」 quotes, full-width parens)
+digest: 一句话摘要             # Optional — WeChat digest, ≤128 chars
 ---
 ```
 
@@ -151,10 +153,13 @@ content lines...
 1. **CJK-Latin auto-spacing** — Insert a space between CJK characters and Latin/numbers.
    `AI时代` becomes `AI 时代`, `Claude的API` becomes `Claude 的 API`.
 
-2. **Smart punctuation** — In Chinese-context text:
+2. **Smart punctuation (opt-in)** — Off by default: the author's punctuation is kept
+   exactly as written. Only when frontmatter sets `punctuation: cjk`, apply in
+   Chinese-context text:
    - `"..."` → `「...」`
-   - `(...)` → `（...）`
-   - Normalize ellipsis sequences.
+   - `(...)` → `（...）` — only when the parentheses contain Chinese; `(API)` stays half-width
+   - Normalize ellipsis sequences (`...` / `。。。` → `……`).
+   Never touch punctuation inside inline code, code blocks, URLs, or formulas.
 
 3. **Auto footnotes** — Scan all `[text](url)` links:
    - If URL contains `mp.weixin.qq.com` → keep as `<a>` tag.
@@ -249,10 +254,11 @@ If the source is `/path/to/article.md`, output to `/path/to/article-wechat.html`
 ### Step 2: Generate Preview Page
 
 Read the preview template from `scripts/copy-to-clipboard.html`. Inject the article HTML
-into the template's `#article-content` container. Save the preview page:
+into the template's `#article-content` container. Save the preview page next to the
+article HTML, so previews of different articles never overwrite each other:
 
 ```
-/tmp/wechat-article-preview.html
+{source_dir}/{filename}-preview.html
 ```
 
 If the template at `scripts/copy-to-clipboard.html` does not exist, generate a self-contained
@@ -265,7 +271,7 @@ preview page with:
 ### Step 3: Open Preview
 
 ```bash
-open /tmp/wechat-article-preview.html
+open {source_dir}/{filename}-preview.html
 ```
 
 ### Step 4: Report to User
@@ -277,6 +283,7 @@ Print a summary:
 - Character count and reading time
 - Number of footnotes generated
 - Output file paths
+- Pre-publish check results (see below)
 - Instruction: "Click '复制文章' in the preview, then paste into mp.weixin.qq.com editor."
 
 ---
@@ -300,7 +307,7 @@ Before outputting, verify ALL 16 items pass:
 - [ ] All external links converted to footnotes (except mp.weixin.qq.com)
 - [ ] Image dimensions set via `style` not HTML attributes
 - [ ] All structural elements are `<section>` not `<div>`
-- [ ] All text elements include `word-break:break-all`
+- [ ] Text elements use `overflow-wrap:break-word` (never `word-break:break-all` — it splits English words mid-word)
 
 If any item fails, fix it before saving.
 
@@ -329,3 +336,19 @@ WeChat dark mode inverts/adjusts certain colors. Follow these rules:
 - **Image URLs:** Warn user that external image URLs may not survive WeChat CDN requirements.
   Include the images in output but add a note about uploading to WeChat.
 - **Content over 20,000 chars:** Warn user about WeChat's content size limit.
+
+## Pre-publish Checks (report in the Phase 5 summary)
+
+Run these after rendering and list every hit under a "发布前检查" heading in the
+summary. They are warnings, not blockers — still save the output.
+
+- **Title length** — `title` over 32 characters: the draft-box API rejects it and
+  long titles get truncated in feeds. Suggest a shorter version.
+- **Digest** — if `digest` is set and over 128 characters, warn. If not set, offer
+  a ≤54-character draft (what the share card actually shows) in the summary.
+- **Local images** — any `![](...)` whose src is not `http(s)://` (e.g. `./img.png`,
+  `/Users/...`) will be a broken image after pasting. List each path and tell the
+  user to upload it in the WeChat editor or host it first.
+- **External images** — `http(s)` images not on `mmbiz.qpic.cn`: WeChat usually
+  re-fetches them on paste, but hotlink-protected hosts fail. List the hosts.
+- **Size** — rendered HTML over 1 MB, or text over 20,000 characters.

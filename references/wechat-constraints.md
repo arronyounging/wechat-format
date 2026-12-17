@@ -8,7 +8,7 @@
 ## MUST DO
 - All CSS must be inline `style=""` attributes on every element
 - Use `<section>` as the primary structural element (not `<div>`)
-- Use `word-break:break-all` on all text elements for CJK wrapping
+- Use `overflow-wrap:break-word` on text elements so long URLs and code wrap. CJK already wraps per character; do NOT use `word-break:break-all`, which splits English words (e.g. "Clau-de") in mixed Chinese–English text
 - Set image dimensions via inline `style` (not HTML `width`/`height` attributes)
 - Convert external links to footnote references (only `mp.weixin.qq.com` links are clickable)
 - Use `rgba()` for backgrounds (dark mode safe, never hardcode `#fff`)

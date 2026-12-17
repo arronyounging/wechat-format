@@ -1,5 +1,42 @@
 # Changelog
 
+## v1.3.0 — 2026-12-17 · Rendering fixes & pre-publish checks
+
+### Fixed
+
+- **English words no longer split mid-word.** Every template used
+  `word-break:break-all`, which broke words like "Transformer" into
+  "Tr / ansformer" in mixed Chinese–English text. Now `overflow-wrap:break-word`:
+  Chinese still wraps per character, long URLs and code still wrap.
+- **Code blocks no longer start with a blank line or stray spaces.** The
+  template put indentation between `<pre>` and `<code>`, which the WeChat
+  editor kept. New rules: one-line `<pre><code>`, `<br/>` for line breaks,
+  `&nbsp;` for indentation, HTML-escaped content.
+- **Copy button no longer reports success on failure.** Falls back to a
+  selection copy and shows "复制失败，请手动全选复制" if both methods fail.
+- **Ink Stone chapter 5 amber** `#CA8A04` → `#A16207`. White title text was at
+  2.94:1 contrast (below the 3:1 large-text minimum); now 4.92:1.
+- **Previews no longer overwrite each other.** Preview page is saved as
+  `{filename}-preview.html` next to the article instead of a fixed `/tmp` path.
+
+### Added
+
+- **Quiet syntax coloring** for code blocks — at most three theme colors
+  (comments / strings / keywords).
+- **Pre-publish checks** in the summary: title over 32 chars, digest over 128
+  chars (or a suggested digest), local images that will break on paste,
+  non-WeChat image hosts, output over 1 MB / 20,000 chars.
+- Frontmatter `digest` field.
+
+### Changed
+
+- **Smart punctuation is now opt-in** (`punctuation: cjk`). By default the
+  author's quotes and brackets are kept exactly as written. When enabled,
+  parentheses around pure Latin text (e.g. `(API)`) stay half-width, and
+  nothing inside code, URLs or formulas is touched.
+
+---
+
 ## v1.2.1 — 2026-12-17 · Install fix & housekeeping
 
 ### Fixed

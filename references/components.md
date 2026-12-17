@@ -13,15 +13,15 @@
 ```html
 <section style="background:rgba(44,36,32,0.03);padding:0;">
   <section style="max-width:640px;margin:0 auto;padding:24px 16px 12px;">
-    <p style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#B8553A;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;word-break:break-all;">FROM ANTHROPIC</p>
+    <p style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#B8553A;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;overflow-wrap:break-word;">FROM ANTHROPIC</p>
   </section>
   <section style="max-width:640px;margin:0 auto;padding:0 16px;">
     <section style="border-top:1px solid rgba(44,36,32,0.15);height:0;"><br></section>
   </section>
   <section style="max-width:640px;margin:0 auto;padding:20px 16px 32px;">
-    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0 0 8px;word-break:break-all;">翻译/来源说明文字</p>
-    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0 0 24px;word-break:break-all;">原文链接：url</p>
-    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;line-height:1.9;margin:0 0 24px;word-break:break-all;">导语/摘要段落</p>
+    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0 0 8px;overflow-wrap:break-word;">翻译/来源说明文字</p>
+    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0 0 24px;overflow-wrap:break-word;">原文链接：url</p>
+    <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;line-height:1.9;margin:0 0 24px;overflow-wrap:break-word;">导语/摘要段落</p>
   </section>
 </section>
 ```
@@ -37,9 +37,9 @@ Color rotates from `chapterPalette` by index.
 ```html
 <section style="max-width:640px;margin:0 auto;padding:0;">
   <section style="background:#4F46E5;border-radius:8px;padding:36px 24px 24px;margin:0 16px;text-align:left;">
-    <p style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 4px;word-break:break-all;">Chapter 1</p>
-    <p style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:24px;font-weight:700;color:rgba(255,255,255,0.95);line-height:1.3;margin:0 0 6px;word-break:break-all;">中文标题</p>
-    <p style="font-family:Georgia,'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.4;margin:0;word-break:break-all;font-style:italic;">English Subtitle</p>
+    <p style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 4px;overflow-wrap:break-word;">Chapter 1</p>
+    <p style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:24px;font-weight:700;color:rgba(255,255,255,0.95);line-height:1.3;margin:0 0 6px;overflow-wrap:break-word;">中文标题</p>
+    <p style="font-family:Georgia,'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.4;margin:0;overflow-wrap:break-word;font-style:italic;">English Subtitle</p>
   </section>
 </section>
 ```
@@ -52,11 +52,11 @@ Color rotates from `chapterPalette` by index.
 
 ```html
 <section style="max-width:640px;margin:0 auto;padding:20px 16px 24px;">
-  <h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:18px;font-weight:600;line-height:1.4;color:#2C2420;margin:28px 0 6px;word-break:break-all;">目录</h3>
+  <h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:18px;font-weight:600;line-height:1.4;color:#2C2420;margin:28px 0 6px;overflow-wrap:break-word;">目录</h3>
   <section style="background:rgba(255,255,255,0.12);border:1px solid rgba(44,36,32,0.15);border-radius:8px;padding:2px 18px;margin:14px 0;">
     <!-- Each entry: -->
     <section style="padding:14px 0;border-bottom:1px solid rgba(44,36,32,0.15);">
-      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;word-break:break-all;">
+      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;overflow-wrap:break-word;">
         <strong style="color:#2C2420;font-weight:600;margin-right:10px;">01</strong>章节名称
       </p>
     </section>
@@ -77,7 +77,7 @@ Color rotates from `chapterPalette` by index.
 **Trigger:** Markdown `## 标题`
 
 ```html
-<h2 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:22px;font-weight:700;line-height:1.4;color:#B8553A;margin:18px 0 8px;word-break:break-all;">标题文字</h2>
+<h2 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:22px;font-weight:700;line-height:1.4;color:#B8553A;margin:18px 0 8px;overflow-wrap:break-word;">标题文字</h2>
 ```
 
 ---
@@ -87,7 +87,7 @@ Color rotates from `chapterPalette` by index.
 **Trigger:** Markdown `### 标题`
 
 ```html
-<h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:18px;font-weight:600;line-height:1.4;color:#2C2420;margin:28px 0 16px;word-break:break-all;">
+<h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:18px;font-weight:600;line-height:1.4;color:#2C2420;margin:28px 0 16px;overflow-wrap:break-word;">
   <span style="color:#B8553A;">标题文字</span>
 </h3>
 ```
@@ -99,7 +99,7 @@ Color rotates from `chapterPalette` by index.
 **Trigger:** Normal Markdown paragraph
 
 ```html
-<p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;line-height:1.9;margin:0 0 14px;word-break:break-all;">段落文字</p>
+<p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;line-height:1.9;margin:0 0 14px;overflow-wrap:break-word;">段落文字</p>
 ```
 
 ---
@@ -140,15 +140,29 @@ Color rotates from `chapterPalette` by index.
 
 ```html
 <section style="max-width:640px;margin:14px auto;padding:0 16px;">
-  <section style="background:rgba(26,26,24,0.04);border-radius:8px;padding:16px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <pre style="margin:0;padding:0;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:13px;color:#4A3F3A;line-height:1.6;white-space:pre-wrap;word-break:break-all;">
-      <code style="font-family:inherit;font-size:inherit;color:inherit;background:transparent;padding:0;">代码内容（保持缩进和换行）</code>
-    </pre>
+  <section style="background:rgba(107,80,68,0.06);border-radius:8px;padding:16px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <pre style="margin:0;padding:0;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:13px;color:#6B5044;line-height:1.6;white-space:pre-wrap;overflow-wrap:break-word;text-align:left;"><code style="font-family:inherit;font-size:inherit;color:inherit;background:transparent;padding:0;"><span style="color:#7A6D66;"># 注释</span><br/>def hello(name):<br/>&nbsp;&nbsp;&nbsp;&nbsp;return <span style="color:#B8553A;">f"Hi, {name}"</span></code></pre>
   </section>
 </section>
 ```
 
-Note: WeChat does not support highlight.js class-based highlighting. Code blocks use plain color display. For keyword highlighting, wrap keywords with inline `<span style="color:...">`.
+**Code content rules (load-bearing — the WeChat editor mangles `<pre>` whitespace on paste):**
+
+1. Write `<pre><code>…</code></pre>` on ONE line with no whitespace between the tags — any indentation or newline between `<pre>` and `<code>` shows up as a blank line / leading spaces in the article.
+2. HTML-escape the code first: `&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`.
+3. Each source line break → `<br/>`. Never leave a raw newline inside the code.
+4. Leading indentation and runs of 2+ spaces → `&nbsp;` (the editor collapses them). Keep single spaces between words as normal spaces so long lines can still wrap. Tabs → 4 × `&nbsp;`.
+5. Background and text use the theme's `codeBg` / `codeText` tokens (Ink Stone values shown).
+
+**Lightweight syntax coloring (optional, keep it quiet):** WeChat strips highlight.js classes, so color with inline spans and use at most three token colors from the theme:
+
+| Token | Color token | Ink Stone |
+|-------|-------------|-----------|
+| Comments | `caption` | `#7A6D66` |
+| Strings | `primary` | `#B8553A` |
+| Keywords (`def`, `return`, `const`, `if`, …) | `heading` + `font-weight:600` | `#2C2420` |
+
+Everything else stays `codeText`. Skip coloring for shell output, logs, and plain-text blocks.
 
 ---
 
@@ -158,7 +172,7 @@ Note: WeChat does not support highlight.js class-based highlighting. Code blocks
 
 ```html
 <section style="background:rgba(255,255,255,0.12);border-left:3px solid #B8553A;padding:8px 20px;margin:0 0 14px;border-radius:0 6px 6px 0;">
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:14px;color:#4A3F3A;line-height:1.8;margin:0;word-break:break-all;">提示/练习内容</p>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:14px;color:#4A3F3A;line-height:1.8;margin:0;overflow-wrap:break-word;">提示/练习内容</p>
 </section>
 ```
 
@@ -176,7 +190,7 @@ border-left color changes to `#67c23a` (green)
 
 ```html
 <section style="background:rgba(184,85,58,0.06);border-radius:8px;padding:16px 20px;margin:14px 0;">
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#B8553A;line-height:1.9;margin:0;text-align:center;word-break:break-all;">核心观点文字</p>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#B8553A;line-height:1.9;margin:0;text-align:center;overflow-wrap:break-word;">核心观点文字</p>
 </section>
 ```
 
@@ -189,7 +203,7 @@ border-left color changes to `#67c23a` (green)
 ```html
 <!-- Each item (not last): -->
 <section style="padding:10px 0 10px;border-bottom:1px solid rgba(44,36,32,0.15);">
-  <p style="font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;word-break:break-all;">
+  <p style="font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;overflow-wrap:break-word;">
     <span style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:13px;color:#B8553A;margin-right:8px;">→</span>
     <strong style="color:#2C2420;font-weight:600;margin-right:10px;">标题</strong>描述文字
   </p>
@@ -205,7 +219,7 @@ border-left color changes to `#67c23a` (green)
 
 ```html
 <section style="padding:10px 0 10px;border-bottom:1px solid rgba(44,36,32,0.15);">
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;word-break:break-all;">
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;overflow-wrap:break-word;">
     <strong style="color:#2C2420;font-weight:600;margin-right:10px;">01</strong>列表内容
   </p>
 </section>
@@ -219,7 +233,7 @@ border-left color changes to `#67c23a` (green)
 
 ```html
 <section style="padding:8px 0;">
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;word-break:break-all;">
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:15px;color:#4A3F3A;margin:0;line-height:1.8;overflow-wrap:break-word;">
     <span style="color:#B8553A;margin-right:8px;">●</span>列表内容
   </p>
 </section>
@@ -236,14 +250,14 @@ border-left color changes to `#67c23a` (green)
   <!-- Header row -->
   <section style="display:table;width:100%;table-layout:fixed;background:rgba(26,26,24,0.04);border-bottom:1px solid rgba(44,36,32,0.15);">
     <section style="display:table-cell;padding:12px 14px;vertical-align:top;width:33%;">
-      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13.5px;font-weight:600;color:#2C2420;line-height:1.6;margin:0;word-break:break-all;">表头</p>
+      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13.5px;font-weight:600;color:#2C2420;line-height:1.6;margin:0;overflow-wrap:break-word;">表头</p>
     </section>
     <!-- More table-cell... -->
   </section>
   <!-- Data row -->
   <section style="display:table;width:100%;table-layout:fixed;border-bottom:1px solid rgba(44,36,32,0.15);">
     <section style="display:table-cell;padding:12px 14px;vertical-align:top;width:33%;">
-      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:14px;color:#4A3F3A;line-height:1.6;margin:0;word-break:break-all;">数据</p>
+      <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:14px;color:#4A3F3A;line-height:1.6;margin:0;overflow-wrap:break-word;">数据</p>
     </section>
   </section>
 </section>
@@ -272,7 +286,7 @@ Column width auto-distributes based on column count (2 columns = 50% each, 3 = 3
 ```html
 <section style="max-width:640px;margin:14px auto;padding:0 16px;">
   <img src="IMAGE_URL" alt="描述" style="max-width:100%;border-radius:6px;display:block;margin:0 auto;" />
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:12px;color:#7A6D66;text-align:center;margin:8px 0 0;line-height:1.5;word-break:break-all;">图片说明文字</p>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:12px;color:#7A6D66;text-align:center;margin:8px 0 0;line-height:1.5;overflow-wrap:break-word;">图片说明文字</p>
 </section>
 ```
 
@@ -295,8 +309,8 @@ Footnote section at end of article:
   <section style="border-top:1px solid rgba(44,36,32,0.15);height:0;"><br></section>
 </section>
 <section style="max-width:640px;margin:0 auto;padding:16px 16px;">
-  <h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:16px;font-weight:600;color:#2C2420;margin:0 0 12px;word-break:break-all;">参考链接</h3>
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:2;margin:0;word-break:break-all;">
+  <h3 style="font-family:'Noto Serif SC','Songti SC',STSong,Georgia,serif;font-size:16px;font-weight:600;color:#2C2420;margin:0 0 12px;overflow-wrap:break-word;">参考链接</h3>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:2;margin:0;overflow-wrap:break-word;">
     <span style="color:#B8553A;font-size:11px;margin-right:4px;">[1]</span> 链接标题：<code style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#6B5044;background:rgba(107,80,68,0.06);padding:1px 4px;border-radius:2px;">https://example.com/url</code>
   </p>
 </section>
@@ -313,8 +327,8 @@ Footnote section at end of article:
   <section style="border-top:1px solid rgba(44,36,32,0.15);height:0;"><br></section>
 </section>
 <section style="max-width:640px;margin:0 auto;padding:16px 16px 32px;">
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0;word-break:break-all;">作者名 · 公众号名称</p>
-  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:4px 0 0;word-break:break-all;">简短个人简介或 slogan</p>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:0;overflow-wrap:break-word;">作者名 · 公众号名称</p>
+  <p style="font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif;font-size:13px;color:#7A6D66;line-height:1.75;margin:4px 0 0;overflow-wrap:break-word;">简短个人简介或 slogan</p>
 </section>
 ```
 
@@ -558,7 +572,7 @@ since the body text already sits at 8px outer padding.
 
 ```html
 <section style="font-size:15px;white-space:normal;margin:20px auto;color:#2D2C2F;font-family:PingFangSC-light,'PingFang SC','Noto Sans SC',-apple-system,sans-serif;line-height:2;background-color:#FAF8FF;border:1px solid #7973F7;border-radius:8px;padding:14px 16px;max-width:640px;box-sizing:border-box;">
-  <strong style="word-break:break-all;font-weight:600;color:#7973F7;font-size:16px;">
+  <strong style="overflow-wrap:break-word;font-weight:600;color:#7973F7;font-size:16px;">
     <span>你知道吗——为什么"寰宇紫"适合做认知型长文主题？</span>
   </strong>
   <span><br/><br/></span>
@@ -756,7 +770,7 @@ chapter feels like turning a page in a printed essay. Replaces the standard H2
 entirely when the theme is active.
 
 ```html
-<section style="display:block;line-height:1.5;font-size:24px;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;font-weight:bold;margin:80px auto 40px auto;width:fit-content;color:#407600;text-align:center;padding:0 1em;border-bottom:8px solid #407600;letter-spacing:0.1em;word-break:break-all;">
+<section style="display:block;line-height:1.5;font-size:24px;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;font-weight:bold;margin:80px auto 40px auto;width:fit-content;color:#407600;text-align:center;padding:0 1em;border-bottom:8px solid #407600;letter-spacing:0.1em;overflow-wrap:break-word;">
   <span>前言</span>
 </section>
 ```
@@ -786,7 +800,7 @@ component — the reader instantly knows what the next 10,000 words will defend.
 ```html
 <section style="line-height:26px;word-spacing:normal;hyphens:auto;text-align:left;outline:0;max-width:100%;border-top:none;border-right:none;border-bottom:none;display:block;overflow:auto;padding:10px 16px;margin:20px 0;border-left:3px solid #407600;background-color:#F5F5F5;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;letter-spacing:0.1em;">
   <p style="text-align:left;line-height:26px;margin:0;letter-spacing:0.1em;color:#407600;font-size:15px;">
-    <strong style="font-weight:600;color:#407600;word-break:break-all;">
+    <strong style="font-weight:600;color:#407600;overflow-wrap:break-word;">
       <span>超级个体是一种底层人格结构。</span>
     </strong>
   </p>
@@ -812,7 +826,7 @@ reason 10k+ character essays in this style don't exhaust the reader.
 
 ```html
 <section style="font-size:15px;white-space:normal;margin:20px 0;color:#3F3F3F;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;line-height:26px;letter-spacing:0.1em;background-color:#F9FDF5;border:1px solid #407600;border-radius:8px;padding:16px 20px;">
-  <strong style="word-break:break-all;font-weight:600;color:#407600;">
+  <strong style="overflow-wrap:break-word;font-weight:600;color:#407600;">
     <span>你知道吗——Naval 的三种杠杆？</span>
   </strong>
   <span><br/><br/></span>
@@ -892,8 +906,8 @@ register). Replaces #19 when theme is `pineink`.
   <section style="background-color:#E5E5E5;height:1px;letter-spacing:0.1em;"><br/></section>
 </section>
 <section style="max-width:640px;margin:0 auto;padding:8px 16px 16px;">
-  <p style="font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;font-size:14px;color:#222222;font-weight:600;letter-spacing:0.1em;margin:0 0 12px;word-break:break-all;">参考链接</p>
-  <p style="font-size:12px;color:#555555;line-height:1.7;margin:.3em 0;word-break:break-all;letter-spacing:0.1em;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;">
+  <p style="font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;font-size:14px;color:#222222;font-weight:600;letter-spacing:0.1em;margin:0 0 12px;overflow-wrap:break-word;">参考链接</p>
+  <p style="font-size:12px;color:#555555;line-height:1.7;margin:.3em 0;overflow-wrap:break-word;letter-spacing:0.1em;font-family:'Optima-Regular','Optima','PingFangSC-light','PingFangTC-light','PingFang SC',Cambria,Cochin,Georgia,Times,'Times New Roman',serif;">
     <span style="color:#222222;font-weight:bold;margin-right:4px;"><span>[1]</span></span>
     <span>链接说明文字：</span>
     <span style="color:#888888;"><span>https://example.com/url</span></span>

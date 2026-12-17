@@ -29,7 +29,7 @@ together. Evokes: Monocle magazine, handmade Xuan paper, sumi ink, Aesop interio
     "calloutWarningBg": "rgba(156,98,38,0.08)",
     "calloutSuccess": "#4D7A5C",
     "calloutSuccessBg": "rgba(77,122,92,0.08)",
-    "chapterPalette": ["#4F46E5", "#9333EA", "#DB2777", "#EA580C", "#CA8A04"],
+    "chapterPalette": ["#4F46E5", "#9333EA", "#DB2777", "#EA580C", "#A16207"],
     "chapterNames": ["Indigo 靛蓝", "Violet 紫", "Rose 玫红", "Orange 橙", "Amber 琥珀"]
   },
   "typography": {
@@ -68,7 +68,7 @@ together. Evokes: Monocle magazine, handmade Xuan paper, sumi ink, Aesop interio
 - **Primary #B8553A** — Burnt sienna / terracotta. HSL(14, 52%, 47%). 8 degrees warmer than generic cinnabar, 9 points less saturated. Reads "considered and refined" not "alarming."
 - **Text #4A3F3A** — Warm charcoal with red-brown undertone (10.18:1 contrast). Premium print quality.
 - **Heading #2C2420** — Near-black with warm undertone (15.21:1 contrast). Never pure #000.
-- **Chapter cards** — Sunset Sweep E+ gradient: #4F46E5 靛蓝 → #9333EA 紫 → #DB2777 玫红 → #EA580C 橙 → #CA8A04 琥珀. Follows the natural sunset color spectrum for smooth visual progression. Each chapter transition feels like "the next natural step," not a random jump. Maps to narrative arc: depth → imagination → action → energy → achievement.
+- **Chapter cards** — Sunset Sweep E+ gradient: #4F46E5 靛蓝 → #9333EA 紫 → #DB2777 玫红 → #EA580C 橙 → #A16207 琥珀. Follows the natural sunset color spectrum for smooth visual progression. Each chapter transition feels like "the next natural step," not a random jump. Maps to narrative arc: depth → imagination → action → energy → achievement.
 - **Code #6B5044** — Warm umber. ONE consistent color for inline and block code.
 - **All functional colors** share the warm earth-tone family: warning=#9C6226 (burnt amber), success=#4D7A5C (mineral green), link=#8E5E3E (warm bronze).
 
